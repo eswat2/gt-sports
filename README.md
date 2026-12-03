@@ -14,15 +14,15 @@ To try this locally, run the following:
 1. `pnpm install`
 2. `pnpm dev`
 
-`pnpm dev` runs `vc dev` on port 8182, reading `API_TOKEN` (a Vercel token) from `.env`.
+`pnpm dev` runs `vc dev` on port 8182, using your Vercel CLI login (`vc login`).
 
 ## docker
 
-To run the dev server in a container (the image doesn't include `.env`, so pass it at run time):
+To run it in a container (the image serves `/` and `/graphql` with a small node server, `docker-server.js`, so it doesn't need `vc dev` or a Vercel token):
 
 ```
 docker build -t gt-sports .
-docker run --rm -p 8182:8182 --env-file .env gt-sports
+docker run --rm -p 8182:8182 gt-sports
 ```
 
 ## release
