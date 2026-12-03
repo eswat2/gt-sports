@@ -1,46 +1,18 @@
-// server.js
+// graphql-defs.js
 
-// BASE SETUP
-// =============================================================================
-
-// call the packages we need
-import express from 'express'
-import cors from 'cors'
-import invariant from 'ts-tiny-invariant'
-import { graphqlHTTP } from 'express-graphql'
 import { buildSchema } from 'graphql'
-
-const app = express() // define our app using express
-
-import bodyParser from 'body-parser'
 import got from 'got'
-
-// configure app to use bodyParser()
-// this will let us get the data from a POST
-app.use(bodyParser.urlencoded({ extended: true }))
-app.use(bodyParser.json())
-
-// app.use(express.static('public'))
-
-// configure app to use CORS
-app.use(cors())
-
-const port = process.env.PORT || 8080 // set our port
 
 const API_HOST = process.env.API_HOST
 const GTS_HOST = process.env.GTS_HOST
 
-// NOTE:  this seems convoluted...
-const fetchApi = async (host, api, obj, callback) => {
-  const keys = obj ? Object.keys(obj) : []
-  const url = keys.reduce((glob, key, index) => {
-    return `${glob}${index > 0 ? '&' : '?'}${key}=${obj[key]}`
-  }, `${host}/api/${api}`)
-
-  const data = await got(url).json()
-
-  // NOTE:  once we have the data, pass it to the callback...
-  callback && callback(data)
+// fetch `${host}/api/${api}` with the given query params as json...
+const promiseApi = (host, api, params) => {
+  const url = new URL(`${host}/api/${api}`)
+  Object.entries(params ?? {}).forEach(([key, value]) =>
+    url.searchParams.set(key, value)
+  )
+  return got(url).json()
 }
 
 // GRAPHQL -------------------------------------------
@@ -116,14 +88,6 @@ const schema = buildSchema(`
   }
 `)
 
-const promiseApi = (host, api, obj) => {
-  return new Promise((resolve, reject) => {
-    fetchApi(host, api, obj, (data) => {
-      resolve(data)
-    })
-  })
-}
-
 // Provide resolver functions for your schema fields
 const resolvers = {
   solution: ({ id }) => {
@@ -161,35 +125,4 @@ const resolvers = {
   },
 }
 
-const startGtServer = async () => {
-  app.use(
-    '/graphql',
-    graphqlHTTP({
-      schema: schema,
-      rootValue: resolvers,
-      graphiql: true,
-    })
-  )
-
-  // REGISTER OUR ERROR HANDLERS -----------------------
-  const logErrors = (err, req, res, next) => {
-    console.log('-- ERROR')
-    console.error(err.stack)
-    next(err)
-  }
-
-  const errorHandler = (err, req, res, next) => {
-    res.status(500).send({ error: 'Something failed!...' })
-  }
-
-  app.use(logErrors)
-  app.use(errorHandler)
-
-  // START THE SERVER
-  // =============================================================================
-  await new Promise((resolve) => app.listen({ port }, resolve))
-
-  console.log(`🚀 Server ready at http://localhost:${port}/graphql`)
-}
-
-startGtServer()
+export { schema, resolvers }

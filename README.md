@@ -1,6 +1,6 @@
 # gt-sports
 
-A prototype GraphQL server which uses the cars from GT Sports (video game).  A technology demonstration leveraging the node microservices model provided by ZEIT Now.
+A prototype GraphQL server which uses the cars from GT Sports (video game).  A technology demonstration built on the Vercel [Serverless Functions][edge-io].
 
 Underneath, the resolvers use 2 different mock servers:
 
@@ -11,35 +11,57 @@ Underneath, the resolvers use 2 different mock servers:
 
 To try this locally, run the following:
 
-1. `yarn`
-2. `now dev`
+1. `pnpm install`
+2. `pnpm dev`
 
-The `now dev` command allows you to test the ZEIT Now app locally.
+`pnpm dev` runs `vc dev` on port 8182, reading `API_TOKEN` (a Vercel token) from `.env`.
+
+## docker
+
+To run the dev server in a container (the image doesn't include `.env`, so pass it at run time):
+
+```
+docker build -t gt-sports .
+docker run --rm -p 8182:8182 --env-file .env gt-sports
+```
+
+## release
+
+`pnpm release` checks the tree is clean, verifies the lockfile, runs prettier and cspell, then bumps the patch version, tags and pushes.
 
 ## graphql
 
-- [/graphql][gql-io] - _the playground_
+- [/graphql][gql-io] - _the endpoint_ (served by [graphql-http][gqh-io]; this version doesn't include a built-in playground...)
 
 Here's the current schema:
 
 ```
   type Query {
-    solution: Solution
+    solution(id: String = "42"): Solution
+    stats: Stats
     cars: [GTSport]
     exotics: [GTSport]
     groups: [String]
     makes: [String]
-    colors(count: Int!): [String]
-    hash(count: Int!): [String]
-    lorem(count: Int!): [String]
-    slug(count: Int!): String
-    uuid(count: Int!): [String]
+    colors(count: Int = 4): [String]
+    hash(count: Int = 4): [String]
+    lorem(count: Int = 4): [String]
+    slug(count: Int = 4): String
+    uuid(count: Int = 4): [String]
   }
 
   type Solution {
     id: String
     data: DealerGroup
     summary: GroupSummary
+  }
+
+  type Stats {
+    exotics: Int
+    groups: Int
+    makes: Int
+    normal: Int
+    total: Int
   }
 
   type DealerGroup {
@@ -66,6 +88,7 @@ Here's the current schema:
     model: String
     group: String
     color: String
+    exotic: Boolean
   }
 
   type GroupSummary {
@@ -83,6 +106,11 @@ Here's the current schema:
   }
 ```
 
+## references
+
+- [graphql-http][gqh-io] -- _Simple, pluggable, zero-dependency, GraphQL over HTTP spec compliant server, client and audit suite._
+- Guide -- [How can I enable CORS on Vercel?][add-cors]
+
 ## who
 
 - Richard Hess
@@ -94,5 +122,8 @@ Here's the current schema:
 [gql-io]: https://gt-sports.vercel.app/graphql
 [mock-gts]: https://mock-gts.vercel.app/api
 [mock-x43]: https://mock-x43.vercel.app/api
+[gqh-io]: https://github.com/graphql/graphql-http
+[add-cors]: https://vercel.com/guides/how-to-enable-cors
+[edge-io]: https://vercel.com/docs/functions
 
 
