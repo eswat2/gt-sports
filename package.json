@@ -10,7 +10,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "got": "16.2.0",
+    "got": "16.3.0",
     "graphql": "17.1.0",
     "graphql-http": "1.23.1"
   },
