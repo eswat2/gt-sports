@@ -45,4 +45,5 @@ minimumReleaseAgeExclude:
   - '@vercel/vc-native-linux-x64@69.4.0'
   - '@vercel/vc-native-win32-arm64@69.4.0'
   - '@vercel/vc-native-win32-x64@69.4.0'
+  - graphql-http@1.23.3
   - vercel@69.4.0

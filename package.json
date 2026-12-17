@@ -12,7 +12,7 @@
   "dependencies": {
     "got": "16.3.2",
     "graphql": "17.1.0",
-    "graphql-http": "1.23.1"
+    "graphql-http": "1.23.3"
   },
   "prettier": {
     "trailingComma": "es5",
