@@ -8,19 +8,4 @@ allowBuilds:
   'proto-tailwindcss-clrs': true
 
 minimumReleaseAgeExclude:
-  - '@vercel/cli-auth@0.4.10'
-  - '@vercel/cli-config@0.6.4'
-  - '@vercel/cli-support@69.10.0'
-  - '@vercel/container@39.0.1'
-  - '@vercel/go@42.0.1'
-  - '@vercel/next@43.0.1'
-  - '@vercel/static-build@41.1.0'
-  - '@vercel/vc-native-darwin-arm64@69.10.0'
-  - '@vercel/vc-native-darwin-x64@69.10.0'
-  - '@vercel/vc-native-linux-arm64-musl@69.10.0'
-  - '@vercel/vc-native-linux-arm64@69.10.0'
-  - '@vercel/vc-native-linux-x64-musl@69.10.0'
-  - '@vercel/vc-native-linux-x64@69.10.0'
-  - '@vercel/vc-native-win32-arm64@69.10.0'
-  - '@vercel/vc-native-win32-x64@69.10.0'
-  - vercel@69.10.0
+  - graphql@17.2.0
